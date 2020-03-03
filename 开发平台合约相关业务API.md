@@ -1,0 +1,301 @@
+#### 合约相关接口
+
+###### 需要access_token
+
+> 公共参数
+
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+| access_token | String | yes | --- |--- |
+
+
+* GET /platform/swap/trade/{symbol} `获取合约交易记录`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+| symbol | String | yes | --- | path param |
+| page | int | no | 1 | get param |
+| size | int | no | 10 | get param |
+
+
+> 响应 (json)
+
+> http://127.0.0.1:7091/platform/swap/trade/swap-usd-btc?access_token=a18672d5-f3fc-447a-b893-442999f3f386
+```
+{
+    "data": {
+        "pageData": [
+            {
+                "symbol": "swap-usd-btc", 
+                "entrustId": "2422",
+                "time": 1583224362864,  //成交时间
+                "dealPrice": "10274.5", //成交价格
+                "dealVolume": 100,      //成交量
+                "fee": "0.0000058397002287", //手续费
+                "execType": "1", //T：taker M：maker
+                "side": "1",     //买卖方向 1买/2卖
+                "type": "1",   //1限价/2市价/3强平订单
+                "liqPrice": null //强平价格
+            }
+        ],
+        "currentPage": 1,
+        "pageSize": 10,
+        "totalCount": 1
+    },
+    "code": "200",
+}
+
+```
+
+
+* GET /platform/swap/account/sumFound `获取合约的账户信息`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+
+
+> 响应 (json)
+
+> http://127.0.0.1:7091/platform/swap/account/sumFound?access_token=a18672d5-f3fc-447a-b893-442999f3f386
+```
+{
+    "data": {
+        "equitySum": 0.49999515, //折合btc
+        "accounts": {
+            "swap-usd-btc": {
+                "equity": 0.49999515,
+                "accb": 0.49999416,
+                "breakevened": -0.00000584,
+                "frozen": 0,
+                "positionMargin": 0.00010316,
+                "availableBalance": 0.499891,
+                "canWithdrawAmount": 0.499891,
+                "unrealisedPNL": 9.9454291e-7,
+                "bonusAmount": 0
+            },
+            "swap-usd-eth": {
+                "equity": 0,
+                "accb": 0,
+                "breakevened": 0,
+                "frozen": 0,
+                "positionMargin": 0,
+                "availableBalance": 0,
+                "canWithdrawAmount": 0,
+                "unrealisedPNL": 0,
+                "bonusAmount": 0
+            },
+          ......
+        }
+    },
+    "code": "200",
+}
+
+主要参数说明：	
+	
+	/**
+     * 账户权益
+     */
+    private BigDecimal equity;//
+
+    /**
+     * 账户余额
+     */
+    private BigDecimal accb;//
+
+    /**
+     * 已实现盈亏
+     */
+    private BigDecimal breakevened;
+
+    /**
+     *  委托保证金
+     */
+    private BigDecimal frozen;
+
+    /**
+     * 持仓保证金
+     */
+    private BigDecimal positionMargin;
+     /**
+     * 可用余额
+     */
+    private BigDecimal availableBalance
+```
+
+
+* GET /platform/swap/position/{symbol} `获取合约的持仓信息`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+| symbol | String | yes | --- | path param |
+
+
+> 响应 (json)
+
+> http://127.0.0.1:7091/platform/swap/position/swap-usd-btc?access_token=a18672d5-f3fc-447a-b893-442999f3f386
+```
+{
+    "data": {
+        "symbol": "swap-usd-btc",
+        "currentPosition": "100",
+        "availPosition": "100",
+        "avgCostPrice": "10274.5000000000000000",
+        "markPrice": "10275.55",
+        "realizedPnl": "-0.00000584",
+        "liquidationPrice": "196.32",
+        "margin": "0.0001031680373741",
+        "side": "1",
+        "leverage": 100,
+        "isClose": false,
+        "closeOrderId": null,
+        "closeOrderPrice": null,
+        "closeOrderVolume": null
+    },
+    "code": "200",
+}
+ @ApiModelProperty(value ="合约" )
+    private String symbol;
+    @ApiModelProperty(value ="持仓仓位" )
+    private String currentPosition;
+    @ApiModelProperty(value ="可平仓位" )
+    private String availPosition;
+    @ApiModelProperty(value ="开仓均价" )
+    private String avgCostPrice;
+    @ApiModelProperty(value ="标记价格")
+    private String markPrice;
+    @ApiModelProperty(value ="已实现盈亏" )
+    private String realizedPnl;
+    @ApiModelProperty(value ="预估强平价" )
+    private String liquidationPrice;
+    @ApiModelProperty(value ="保证金" )
+    private String margin;
+    @ApiModelProperty(value ="方向1 多，2空")
+    private String side;
+    @ApiModelProperty(value ="当前杠杆倍数")
+    private Integer leverage;
+
+    @ApiModelProperty(value ="是否有平仓单")
+    private Boolean isClose;
+    @ApiModelProperty(value ="平仓单ID")
+    private String closeOrderId;
+    @ApiModelProperty(value ="平仓单价格")
+    private String closeOrderPrice;
+    @ApiModelProperty(value ="平仓单数量")
+    private Integer closeOrderVolume;
+
+```
+
+###### 开放接口(不需要认证)
+
+* GET https://www.bitforex.com/contract/swap/contract/commonInfo/{symbol} `获取合约的各种价格信息`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+| symbol | String | yes | --- | path param |
+
+
+> 响应 (json)
+
+> https://www.bitforex.com/contract/swap/contract/commonInfo/swap-usd-btc?v=1583240279353
+```
+{
+	"data": {
+		"symbol": "swap-usd-btc",
+		"indexPrice": "8794.64",
+		"flagPrice": "8795.61",
+		"fundRate": "0.00029",
+		"nextFundTime": 1583251200000,
+		"loanRate": 0.000100,
+		"thirdPriceWeight": "BitStamp,33.33;CoinbasePro,33.33;GEMINI,33.34"
+	},
+	"code": "200",
+}
+
+ @ApiModelProperty(value ="合约代码" )
+    private String symbol;
+
+    @ApiModelProperty(value ="指数价格" )
+    private String indexPrice;
+
+    @ApiModelProperty(value ="标记价格" )
+    private String flagPrice;
+
+    @ApiModelProperty(value ="资金费率" )
+    private String fundRate;
+
+
+    @ApiModelProperty(value ="下次收取时间" )
+    private Long nextFundTime;
+
+    @ApiModelProperty(value ="当前费率" )
+    private BigDecimal loanRate;
+
+    @ApiModelProperty(value ="当前权重" )
+    private String thirdPriceWeight;
+```
+
+
+* GET https://www.bitforex.com/contract/swap/contract/list `获取平台支持的合约列表`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+
+
+> 响应 (json)
+
+> https://www.bitforex.com/contract/swap/contract/list
+```
+{
+	"data": {
+		"contractItemVOs": [{
+			"symbol": "swap-usd-btc",
+			"alias": "BTC/USD"
+		}, {
+			"symbol": "swap-usd-eth",
+			"alias": "ETH/USD"
+		}, {
+			"symbol": "swap-usd-ltc",
+			"alias": "LTC/USD"
+		}, {
+			"symbol": "swap-usd-bch",
+			"alias": "BCH/USD"
+		}, {
+			"symbol": "swap-usd-trx",
+			"alias": "TRX/USD"
+		}, {
+			"symbol": "swap-usd-eos",
+			"alias": "EOS/USD"
+		}, {
+			"symbol": "swap-usd-xrp",
+			"alias": "XRP/USD"
+		}, {
+			"symbol": "swap-usd-bsv",
+			"alias": "BSV/USD"
+		}, {
+			"symbol": "swap-usd-beam",
+			"alias": "BEAM/USD"
+		}, {
+			"symbol": "swap-usd-grin",
+			"alias": "GRIN/USD"
+		}, {
+			"symbol": "swap-usd-atom",
+			"alias": "ATOM/USD"
+		}, {
+			"symbol": "swap-usd-bnb",
+			"alias": "BNB/USD"
+		}]
+	},
+	"code": "200",
+}
+```
