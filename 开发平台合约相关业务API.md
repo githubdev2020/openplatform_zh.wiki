@@ -245,6 +245,29 @@
     
     @ApiModelProperty(value ="币对" )
     String symbol;
+
+    流水类别：
+    TAKER_FEE("taker_fee", "taker手续费", 1),
+    MAKER_FEE("maker_fee", "maker手续费", 1),
+    COLLECT_FUND_RATE("collectFundRate", "资金费用", 1),
+    LIQ_PNL("liq_pnl", "强平平仓盈亏", 1),
+    LIQ_TAKER_FEE("liq_taker_fee", "强平手续费", 1),
+    LIQ_SYSTEM_ACCEPT("liq_system_accept", "强平系统收益", 1),
+    TRADE("trade", "平仓盈亏", 1),
+    MAIN2FUN("Main2Fun", "钱包转永续", 2),
+    COMMISSION_CHANNEL("commission_channel", "渠道返佣", 2),
+    COMMISSION_AGENT("commission_agent", "代理返佣", 2),
+    COMPENSATE("compensate", "用户补偿", 2),
+    SYSTEM_FIX("system_fix", "虚增资产", 2),
+    TRANSFER_TRADE_OUT_PERPETUAL_IN("transferTradeOutPerpetualIn", "币币转永续", 2),
+    TRANSFER_PERPETUAL_OUT_TRADE_IN("transferPerpetualOutTradeIn", "永续转币币", 2),
+    FUN2MAIN("Fun2Main", "永续转钱包", 2),
+    SYSTEM_CURRENCY("system_currency", "活动赠币", 4),
+    SYSTEM_RECOVERY("system_recovery", "活动增币回收", 5),
+    INCREASE_BONUS("increase_bonus", "赠金不可提现", 6),
+    RECYCLE_BONUS("recycle_bonus", "回收赠金", 7),
+    RECYCLE_BONUS_BY_ADMIN("recycle_bonus_by_admin", "回收赠金（手动回收）", 7),;
+
 ```
 
 
