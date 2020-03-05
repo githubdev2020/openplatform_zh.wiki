@@ -237,7 +237,7 @@
     @ApiModelProperty(value ="变动金额，流入为正。留出为负" )
     BigDecimal amount;
     
-    @ApiModelProperty(value ="变动类别" )
+    @ApiModelProperty(value ="流水类别" )
     String type;
     
     @ApiModelProperty(value ="变动时间" )
