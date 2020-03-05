@@ -192,6 +192,62 @@
 
 ```
 
+
+
+* GET /platform/swap/ledger/{ledgerType}`获取合约用户流水（转出流水或者转入流水）`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+| ledgerType | long | yes | -- | path param; decrease:资产流出; increase：资产转入|
+| minId | long | no | 0 | get param: 查询大于这个id的数据 |
+| limit | long | no | 10 | get param |
+
+
+> 响应 (json)
+
+> https://capp.bitforex.com/platform/swap/ledger/decrease?access_token=b8edf98a-6c8b-4d3f-877a-22511526b65e
+```
+{
+    "data": [
+        {
+            "id": 1198692684827729062,
+            "amount": -0.00000611,
+            "type": "taker_fee",
+            "time": "1583313424275",
+            "symbol": "swap-usd-btc"
+        },
+        {
+            "id": 1198692684827729063,
+            "amount": -0.00000611,
+            "type": "taker_fee",
+            "time": "1583313449865",
+            "symbol": "swap-usd-btc"
+        }
+    ],
+    "code": "200",
+    "message": "成功"
+}
+
+
+
+    @ApiModelProperty(value ="主键Id" )
+    long id;
+    @ApiModelProperty(value ="变动金额，流入为正。留出为负" )
+    BigDecimal amount;
+    
+    @ApiModelProperty(value ="变动类别" )
+    String type;
+    
+    @ApiModelProperty(value ="变动时间" )
+    Long time;
+    
+    @ApiModelProperty(value ="币对" )
+    String symbol;
+```
+
+
 ###### 开放接口(不需要认证)
 
 * GET https://www.bitforex.com/contract/swap/contract/commonInfo/{symbol} `获取合约的各种价格信息`
