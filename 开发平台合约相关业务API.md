@@ -271,6 +271,58 @@
 ```
 
 
+
+
+
+* GET /platform/swap/leverage/{symbol} `获取用户杠杠等级信息`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+| symbol | String | yes | --- | path param |
+
+
+> 响应 (json)
+
+> https://capp.bitforex.com/platform/swap/leverage/swap-usd-btc?access_token=b8edf98a-6c8b-4d3f-877a-22511526b65e
+```
+ @ApiModelProperty(value = "用户id")
+    private Long uid;
+
+    @ApiModelProperty(value = "合约id")
+    private Long contractId;
+
+    @ApiModelProperty(value = "杠杆倍数")
+    private Integer leverageLevel;
+
+    @ApiModelProperty(value = "最大可开张数")
+    private Integer maxVolume;
+
+    @ApiModelProperty(value = "当前仓位保证金")
+    private BigDecimal positionMargin;
+
+    @ApiModelProperty(value = "当前委托冻结金")
+    private BigDecimal frozenMargin;
+
+    @ApiModelProperty(value = "冻结金额")
+    private BigDecimal margin;
+
+    @ApiModelProperty(value = "当前风险等级")
+    private Integer riskLevel;
+
+    @ApiModelProperty(value = "起始保证金率")
+    private BigDecimal initMargins;
+
+    @ApiModelProperty(value = "维持保证金率")
+    private BigDecimal maintenanceMargins;
+
+    @ApiModelProperty(value = "最大可调整杠杆倍数")
+    private Integer maxUserleverage;
+
+```
+
+
 ###### 开放接口(不需要认证)
 
 * GET https://www.bitforex.com/contract/swap/contract/commonInfo/{symbol} `获取合约的各种价格信息`
