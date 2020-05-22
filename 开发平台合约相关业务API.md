@@ -430,3 +430,96 @@
 	"code": "200",
 }
 ```
+
+* GET /platform/swap/leverage/update/{symbol} `更新合约杠杆倍数`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+| symbol | String | yes | --- | 币对 |
+| userLeverage| String | yes | --- | 调整的杠杆倍数 |
+
+
+> 响应 (json)
+
+> https://test112.bitforex.com/platform/swap/leverage/update/swap-usd-btc?access_token=862-115-135%7ccontract-client&userLeverage=20
+```
+{
+    "data": {
+        "contractId": 10002,
+        "leverageLevel": 20,
+        "maxVolume": 186313,
+        "positionMargin": "0.00002728204022212680000000000000",
+        "frozenMargin": "0",
+        "margin": "0.00002728204022212680000000000000",
+        "riskLevel": 1,
+        "initMargins": "0.0500000000000000",
+        "maintenanceMargins": "0.0050000000000000",
+        "maxUserleverage": 100
+    },
+    "code": "200",
+    "message": "成功"
+}
+```
+
+* GET /platform/swap/order/swap-usd-btc/{symbol}/{orderId} `订单详情`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+| symbol | String | yes | --- | 币对 |
+| orderId | String | yes | --- | 订单ID |
+
+
+> 响应 (json)
+
+> https://test112.bitforex.com/platform/swap/order/swap-usd-btc/35?access_token=862-115-135%7ccontract-client
+```
+{
+    "data": {
+        "contractId": 10002,
+        "leverageLevel": 20,
+        "maxVolume": 186313,
+        "positionMargin": "0.00002728204022212680000000000000",
+        "frozenMargin": "0",
+        "margin": "0.00002728204022212680000000000000",
+        "riskLevel": 1,
+        "initMargins": "0.0500000000000000",
+        "maintenanceMargins": "0.0050000000000000",
+        "maxUserleverage": 100
+    },
+    "code": "200",
+    "message": "成功"
+}
+```
+
+* GET /platform/swap/order `下单`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+| symbol | String | yes | --- | 币对 |
+| side | int | yes | --- | 下单方向：1多 2空 |
+| source | int | yes| --- | 订单来源：1web，2app，3api |
+| type | int | yes| --- | 1 limit  2 market 3 liq 4 limit_close  5 market_close |
+| transactionPin | int | no| --- | get param |
+| orderQty | int | yes | --- | 下单数量 |
+| price | int | no | --- | 价格 |
+
+
+> 响应 (json)
+
+> https://test112.bitforex.com/platform/swap/order?access_token=862-115-135%7ccontract-client
+```
+{
+    "data": {
+        "orderId": "40",
+        "hasCancelPopup": false
+    },
+    "code": "200",
+    "message": "成功"
+}
+```
