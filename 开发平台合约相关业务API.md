@@ -505,7 +505,7 @@
 | side | int | yes | --- | 下单方向：1多 2空 |
 | source | int | yes| --- | 订单来源：1web，2app，3api |
 | type | int | yes| --- | 1 limit  2 market 3 liq 4 limit_close  5 market_close |
-| transactionPin | int | no| --- | get param |
+| transactionPin | int | no| --- | 交易密码 |
 | orderQty | int | yes | --- | 下单数量 |
 | price | int | no | --- | 价格 |
 
