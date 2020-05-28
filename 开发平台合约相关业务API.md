@@ -479,17 +479,17 @@
 ```
 {
     "data": {
-        "entrustId": "20677",
-        "symbol": null,
-        "volume": 1,
-        "side": "1",
+        "entrustId": "20677", //订单ID
+        "symbol": null, //币对
+        "volume": 1, //下单数量
+        "side": "1",//下单方向 1做多 2做空
         "action": "2",
-        "price": "9273.5000000000000000",
-        "avgPrice": null,
-        "dealVolume": 0,
-        "status": "1",
+        "price": "9273.5000000000000000",//委托价格
+        "avgPrice": null, //成交均价
+        "dealVolume": 0, //成交均价
+        "status": "1",//订单状态：0init，1new，2filled，3part_filled，4canceled，5pending_cancel，6expired，7part_filled_canceled
         "type": "1",
-        "ctime": 1590631152758
+        "ctime": 1590631152758 //下单时间
     },
     "code": "200",
     "message": "成功"
