@@ -479,16 +479,17 @@
 ```
 {
     "data": {
-        "contractId": 10002,
-        "leverageLevel": 20,
-        "maxVolume": 186313,
-        "positionMargin": "0.00002728204022212680000000000000",
-        "frozenMargin": "0",
-        "margin": "0.00002728204022212680000000000000",
-        "riskLevel": 1,
-        "initMargins": "0.0500000000000000",
-        "maintenanceMargins": "0.0050000000000000",
-        "maxUserleverage": 100
+        "entrustId": "20677",
+        "symbol": null,
+        "volume": 1,
+        "side": "1",
+        "action": "2",
+        "price": "9273.5000000000000000",
+        "avgPrice": null,
+        "dealVolume": 0,
+        "status": "1",
+        "type": "1",
+        "ctime": 1590631152758
     },
     "code": "200",
     "message": "成功"
