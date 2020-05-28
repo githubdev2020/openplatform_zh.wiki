@@ -475,7 +475,7 @@
 
 > 响应 (json)
 
-> https://test112.bitforex.com/platform/swap/order/swap-usd-btc/35?access_token=862-115-135%7ccontract-client
+> https://test112.bitforex.com/platform/swap/order/swap-usd-btc/20677?access_token=862-115-135%7ccontract-client
 ```
 {
     "data": {
