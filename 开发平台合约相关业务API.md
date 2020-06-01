@@ -524,3 +524,21 @@
     "message": "成功"
 }
 ```
+
+* GET /platform/swap/account/getAccessForbidden `查询永续禁止交易状态`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+
+> 响应 (json)
+
+> https://test112.bitforex.com/platform/swap/account/getAccessForbiddenaccess_token=862-115-135%7ccontract-client
+```
+{
+    "data": false,
+    "code": "0",
+    "message": null
+}
+```
