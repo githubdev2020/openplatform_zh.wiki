@@ -542,3 +542,23 @@
     "message": "成功"
 }
 ```
+
+* GET /platform/swap/trade/pnl/rate `查询用户盈利率`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+| startTime| Long| yes | --- | 查询开始时间(时间戳格式ms) |
+| endTime| Long| yes | --- | 查询截至时间(时间戳格式ms) |
+
+> 响应 (json)
+
+> https://test112.bitforex.com/platform/swap/trade/pnl/rate?access_token=862-115-135%7ccontract-client&startTime=1588262400000&endTime=1590940800000
+```
+{
+    "data": "0.05", //盈利率
+    "code": "200",
+    "message": "成功"
+}
+```
