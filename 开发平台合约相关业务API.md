@@ -509,6 +509,7 @@
 | transactionPin | int | no| --- | 交易密码 |
 | orderQty | int | yes | --- | 下单数量 |
 | price | int | no | --- | 价格 |
+| future | int | no | --- | 订单特色，负责订单时候使用，预留，参考OrderFeature类 |
 
 
 > 响应 (json)
