@@ -489,7 +489,8 @@
         "dealVolume": 0, //成交均价
         "status": "1",//订单状态：0init，1new，2filled，3part_filled，4canceled，5pending_cancel，6expired，7part_filled_canceled
         "type": "1",
-        "ctime": 1590631152758 //下单时间
+        "ctime": 1590631152758 //下单时间,
+        "leverageLevel": 100//杠杆倍数
     },
     "code": "200",
     "message": "成功"
