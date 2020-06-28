@@ -584,4 +584,59 @@
     "code": "200",
     "message": "成功"
 }
+
+```
+* GET /platform/swap/trade/pnl/{symbol} `撤销订单`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+| symbol| String| yes | --- | 币对 |
+| timestamp| String| yes| --- | 统计开始时间,时间戳格式|
+| page| String| yes | --- | 页码 |
+| size| String| yes | --- | 每页数量 |
+
+
+> 响应 (json)
+
+> https://test112.bitforex.com/platform/swap/trade/pnl/swap-usd-btc?access_token=a83481f0-9240-4d84-a6bb-89ced9a36f55
+```
+{
+    "data": {
+        "pageData": [
+            {
+                "uid": 2194472,
+                "contractId": 10002,
+                "side": "2",
+                "type": "1",
+                "volume": 1052,
+                "price": "9450.0000",
+                "positionAvgPrice": "9469.99999999999539810000",
+                "pnlAmount": "-0.0002351061273975",
+                "mtime": 1593003743518,
+                "refId": "10324",
+                "source": "1"
+            },
+            {
+                "uid": 2194472,
+                "contractId": 10002,
+                "side": "2",
+                "type": "1",
+                "volume": 300,
+                "price": "9450.0000",
+                "positionAvgPrice": "9469.99999999999539810000",
+                "pnlAmount": "-0.0000670454735924",
+                "mtime": 1592998524636,
+                "refId": "10318",
+                "source": "1"
+            }
+        ],
+        "currentPage": 1,
+        "pageSize": 2,
+        "totalCount": 9
+    },
+    "code": "200",
+    "message": "成功"
+}
 ```
