@@ -606,17 +606,17 @@
     "data": {
         "pageData": [
             {
-                "uid": 2194472,
-                "contractId": 10002,
-                "side": "2",
-                "type": "1",
-                "volume": 1052,
-                "price": "9450.0000",
-                "positionAvgPrice": "9469.99999999999539810000",
-                "pnlAmount": "-0.0002351061273975",
-                "mtime": 1593003743518,
-                "refId": "10324",
-                "source": "1"
+                "uid": 2194472, //UID
+                "contractId": 10002,//合约ID
+                "side": "2",//平仓方向:1 买入平空，2卖出平多
+                "type": "1",//委托类型:1：limit，2：market 3：liq 4：limit_close 5：market_close
+                "volume": 1052, //平仓数量
+                "price": "9450.0000", //平仓价格
+                "positionAvgPrice": "9469.99999999999539810000",//持仓价格
+                "pnlAmount": "-0.0002351061273975", //平仓盈亏
+                "mtime": 1593003743518, //平仓时间
+                "refId": "10324",//产生平仓行为的订单id
+                "source": "1"//1 普通平仓盈亏，2 强平盈亏
             },
             {
                 "uid": 2194472,
