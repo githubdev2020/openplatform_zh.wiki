@@ -640,3 +640,48 @@
     "message": "成功"
 }
 ```
+
+* GET /platform/swap/trade/pnl/details/{symbol} `平仓盈亏详情`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+| symbol| String| yes | --- | 币对 |
+| refId| String| yes| --- | 订单ID|
+| page| String| yes | --- | 页码 |
+| size| String| yes | --- | 每页数量 |
+
+> 响应 (json)
+
+> https://test112.bitforex.com/platform/swap/trade/pnl/details/swap-usd-btc?access_token=ca007d05-035e-4799-b63a-5b8ab5adc636&refId=10&page=1&size=10
+```
+{
+    "data": {
+        "pageData": [
+            {
+                "id": 1275647871269601282, //平仓盈亏ID
+                "contractId": 10002, //合约ID
+                "side": "2", //平仓方向:1 买入平空，2卖出平多
+                "uid": 2194470,
+                "type": "1",//委托类型:1：limit，2：market 3：liq 4：limit_close 5：market_close
+                "volume": 1,//平仓数量
+                "price": "9318.0000000000000000",//平仓价格
+                "positionAvgPrice": "9319.0000000000000000",//持仓价格
+                "pnlAmount": "-0.0000000115161678",//平仓盈亏
+                "refId": "10",//订单ID
+                "status": "1",
+                "source": "1",//1 普通平仓盈亏，2 强平盈亏
+                "ctime": 1592973127538,//创建时间
+                "mtime": 1592973127572,//更新时间
+                "avgPrice": "9318.00000000"//平仓均价
+            }
+        ],
+        "currentPage": 1,
+        "pageSize": 10,
+        "totalCount": 1
+    },
+    "code": "200",
+    "message": "成功"
+}
+```
