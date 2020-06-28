@@ -586,7 +586,7 @@
 }
 
 ```
-* GET /platform/swap/trade/pnl/{symbol} `撤销订单`
+* GET /platform/swap/trade/pnl/{symbol} `平仓盈亏`
 
 > 参数
 
