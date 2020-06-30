@@ -545,7 +545,7 @@
 }
 ```
 
-* GET /platform/swap/trade/pnl/rate `查询用户盈利率`
+* GET /platform/swap/trade/pnlRate `查询用户盈利率`
 
 > 参数
 
