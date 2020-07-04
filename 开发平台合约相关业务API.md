@@ -685,3 +685,38 @@
     "message": "成功"
 }
 ```
+
+* GET /platform/swap/ledger/transaction`用户转账流水`
+
+> 参数
+
+| 参数名 | 类型 | 是否必填 | 默认值 | 描述 |
+| --- | --- | --- | --- |--- |
+| startTime| Long| yes | --- | 开始时间 时间戳|
+| endTime| Long| yes | --- | 截至时间 时间戳|
+
+> 响应 (json)
+
+> https://test112.bitforex.com/platform/swap/ledger/transactionaccess_token=ca007d05-035e-4799-b63a-5b8ab5adc636&refId=10&startTime=1593849826902&endTime=1593763426000
+```
+{
+  "data": [
+    {
+      "id": "1201444883333549702",
+      "amount": 1,
+      "type": "transferTradeOutPerpetualIn",
+      "time": 1593777177059,
+      "symbol": "swap-usd-btc"
+    },
+    {
+      "id": "1211444883393599720",
+      "amount": -0.00413679,
+      "type": "Fun2Main",
+      "time": 1593777177059,
+      "symbol": "swap-usd-eth"
+    }
+  ],
+  "code": "200",
+  "message": "成功"
+}
+```
