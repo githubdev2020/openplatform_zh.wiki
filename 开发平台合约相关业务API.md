@@ -697,7 +697,7 @@
 
 > 响应 (json)
 
-> https://test112.bitforex.com/platform/swap/ledger/transactionaccess_token=ca007d05-035e-4799-b63a-5b8ab5adc636&refId=10&startTime=1593849826902&endTime=1593763426000
+> https://test112.bitforex.com/platform/swap/ledger/transactionaccess_token=ca007d05-035e-4799-b63a-5b8ab5adc636&startTime=1593849826902&endTime=1593763426000
 ```
 {
   "data": [
