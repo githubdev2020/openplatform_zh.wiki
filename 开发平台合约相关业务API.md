@@ -202,6 +202,7 @@
 | --- | --- | --- | --- |--- |
 | ledgerType | long | yes | -- | path param; decrease:资产流出; increase：资产转入|
 | minId | long | no | 0 | get param: 查询大于这个id的数据 |
+| maxId | long | no | 0 | get param: 查询小于等于这个id的数据 |
 | limit | long | no | 10 | get param |
 
 
